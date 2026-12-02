@@ -1,0 +1,6 @@
+node_modules/
+build/
+logs/*.jsonl
+!logs/decisions-177.jsonl
+.env
+*.key

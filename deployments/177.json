@@ -1,0 +1,18 @@
+{
+  "chainId": 177,
+  "rpc": "https://mainnet.hsk.xyz",
+  "deployer": "0x28F93E6df4C16E0be103A6Be8c66d0a7E343fcF8",
+  "agent": "0x276c0F7920cCD0312a396033FC5935D67264314b",
+  "contracts": {
+    "MockUSD": "0x0ea3025055b63253fdd6b9320830807a2c1d075f",
+    "WHSK": "0xc96dcae44183ca410a958826ceb4469c12df78eb",
+    "MiniAMM": "0x0eb7ef93ecedc92bf38e22d53e0aff1b41485e10",
+    "AgentVault": "0x9459f2781848e8e012af16ec135fc62ac33463ee"
+  },
+  "seed": {
+    "whsk": "80",
+    "musd": "6.6080000000000005",
+    "marketPrice": 0.0826
+  },
+  "deployedAt": "2026-12-01T02:57:12.925Z"
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSK Pilot — live dashboard</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; background: #0b0e14; color: #e6e9ef; }
+  main { max-width: 1024px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; } h2 { font-size: 19px; margin: 36px 0 12px; }
+  p.lede { color: #aab2c0; line-height: 1.55; }
+  .cards { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 4px; }
+  .card { background: #141926; border: 1px solid #232a3d; border-radius: 10px; padding: 14px 18px; min-width: 150px; }
+  .card .k { color: #8b94a7; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .card .v { font-size: 22px; margin-top: 4px; }
+  svg { width: 100%; height: auto; background: #10141f; border: 1px solid #232a3d; border-radius: 10px; }
+  svg .axis { stroke: #2c3549; } svg .tick { fill: #8b94a7; font-size: 11px; }
+  svg .navline { fill: none; stroke: #4da3ff; stroke-width: 2; } svg circle { fill: #4da3ff; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #232a3d; vertical-align: top; }
+  th { color: #8b94a7; font-weight: 600; }
+  a { color: #4da3ff; text-decoration: none; } a:hover { text-decoration: underline; }
+  code { font-size: 12.5px; }
+  .badge { padding: 2px 8px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .badge.SELL { background: #3d1f24; color: #ff8f9d; } .badge.BUY { background: #17351f; color: #7de79a; } .badge.HOLD { background: #262d40; color: #aab2c0; }
+  .muted { color: #8b94a7; } footer { margin-top: 44px; color: #8b94a7; font-size: 13px; line-height: 1.6; }
+  .frozen { color: #ff8f9d; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <h1>HSK Pilot — live dashboard</h1>
+  <p class="lede">HSK Pilot is an autonomous mean-reversion trading agent, live on HSK Chain
+  mainnet (chain 177). It watches the real HSK/USDT market price, trades a
+  self-hosted AMM pool when the pool price deviates by &plusmn;2% or more, enforces hard risk
+  limits in the vault contract, and stores the hash of every decision on chain — every row
+  below links to the block explorer so anyone can verify it.</p>
+
+  <div class="cards">
+    <div class="card"><div class="k">Vault NAV (mUSD)</div><div class="v">4.956</div></div>
+    <div class="card"><div class="k">Peak NAV</div><div class="v">4.956</div></div>
+    <div class="card"><div class="k">Drawdown from peak</div><div class="v">0.00%</div></div>
+    <div class="card"><div class="k">Trades executed</div><div class="v">1</div></div>
+    <div class="card"><div class="k">Decisions logged</div><div class="v">1</div></div>
+    <div class="card"><div class="k">Vault status</div><div class="v">Active</div></div>
+  </div>
+
+  <h2>Vault NAV over time</h2>
+  <svg viewBox="0 0 960 260" role="img" aria-label="Vault NAV chart">
+  <line x1="64" y1="16" x2="64" y2="232" class="axis"/>
+  <line x1="64" y1="232" x2="944" y2="232" class="axis"/>
+  <text x="56" y="20" text-anchor="end" class="tick">5.54</text>
+  <text x="56" y="236" text-anchor="end" class="tick">4.38</text>
+  <text x="64" y="252" class="tick">2026-12-01 02:57:31 UTC</text>
+  <text x="944" y="252" text-anchor="end" class="tick">2026-12-01 02:57:31 UTC</text>
+  <path d="M504.0,124.0" class="navline"/><circle cx="504.0" cy="124.0" r="3.5"><title>2026-12-01 02:57:31 UTC — NAV 4.956 mUSD</title></circle>
+</svg>
+  <p class="muted">NAV is the AgentVault balance (WHSK + mUSD) valued at the pool spot price,
+  snapshotted at each decision before that decision executes. mUSD is a team-issued test
+  stablecoin — see the README's honest-disclosure section.</p>
+
+  <h2>Decisions &amp; trades</h2>
+  <table>
+    <thead><tr><th>#</th><th>Time</th><th>Action</th><th>Amount in</th><th>Pool price</th><th>Market price</th><th>Deviation</th><th>Reason</th><th>Transaction</th></tr></thead>
+    <tbody>
+<tr>
+  <td>1</td>
+  <td>2026-12-01 02:57:31 UTC</td>
+  <td><span class="badge SELL">SELL</span></td>
+  <td>3 WHSK</td>
+  <td>0.0826</td>
+  <td>0.08021</td>
+  <td>+2.98%</td>
+  <td>pool 2.98% above market</td>
+  <td><a href="https://hsk.blockscout.com/tx/0xafaf4b5fde88b7f01d5cb5971ee0048f93399e9c609947aa153c0ee63b2df1cd" target="_blank" rel="noopener">0xafaf4b…2df1cd ↗</a></td>
+</tr>
+    </tbody>
+  </table>
+  <p class="muted">Amount in: WHSK for sells, mUSD for buys (the vault's input token).
+  HOLD rows record the decision hash on chain without trading. Prices in mUSD per WHSK.</p>
+
+  <h2>Contracts (HSK mainnet, chain 177)</h2>
+  <table>
+    <thead><tr><th>Contract</th><th>Address (Blockscout)</th></tr></thead>
+    <tbody>
+<tr><td>MockUSD</td><td><a href="https://hsk.blockscout.com/address/0x0ea3025055b63253fdd6b9320830807a2c1d075f" target="_blank" rel="noopener"><code>0x0ea3025055b63253fdd6b9320830807a2c1d075f</code></a></td></tr>
+<tr><td>WHSK</td><td><a href="https://hsk.blockscout.com/address/0xc96dcae44183ca410a958826ceb4469c12df78eb" target="_blank" rel="noopener"><code>0xc96dcae44183ca410a958826ceb4469c12df78eb</code></a></td></tr>
+<tr><td>MiniAMM</td><td><a href="https://hsk.blockscout.com/address/0x0eb7ef93ecedc92bf38e22d53e0aff1b41485e10" target="_blank" rel="noopener"><code>0x0eb7ef93ecedc92bf38e22d53e0aff1b41485e10</code></a></td></tr>
+<tr><td>AgentVault</td><td><a href="https://hsk.blockscout.com/address/0x9459f2781848e8e012af16ec135fc62ac33463ee" target="_blank" rel="noopener"><code>0x9459f2781848e8e012af16ec135fc62ac33463ee</code></a></td></tr>
+      <tr><td>Deployer / owner</td><td><a href="https://hsk.blockscout.com/address/0x28F93E6df4C16E0be103A6Be8c66d0a7E343fcF8" target="_blank" rel="noopener"><code>0x28F93E6df4C16E0be103A6Be8c66d0a7E343fcF8</code></a></td></tr>
+      <tr><td>Agent wallet</td><td><a href="https://hsk.blockscout.com/address/0x276c0F7920cCD0312a396033FC5935D67264314b" target="_blank" rel="noopener"><code>0x276c0F7920cCD0312a396033FC5935D67264314b</code></a></td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    Data source: <code>logs/decisions-177.jsonl</code> (1 record)
+    and <code>deployments/177.json</code>, read verbatim by <code>scripts/build-dashboard.mjs</code>.
+    Regenerate with <code>node scripts/build-dashboard.mjs</code>.<br>
+    Code &amp; README: <a href="https://github.com/ZhangHaozhi001/hsk-pilot">https://github.com/ZhangHaozhi001/hsk-pilot</a> · Explorer: <a href="https://hsk.blockscout.com">https://hsk.blockscout.com</a><br>
+    Generated 2026-12-02 10:38:17 UTC.
+  </footer>
+</main>
+</body>
+</html>

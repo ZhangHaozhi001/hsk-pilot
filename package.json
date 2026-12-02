@@ -1,0 +1,19 @@
+{
+  "name": "hsk-pilot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HSK Pilot - autonomous mean-reversion trading agent on HSK Chain (Track 1)",
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "test": "npm run compile && node --test test/strategy.test.mjs test/contracts.test.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "dependencies": {
+    "solc": "^0.8.26",
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "ganache": "^7.9.2"
+  }
+}
