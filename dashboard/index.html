@@ -37,11 +37,11 @@
   below links to the block explorer so anyone can verify it.</p>
 
   <div class="cards">
-    <div class="card"><div class="k">Vault NAV (mUSD)</div><div class="v">4.956</div></div>
+    <div class="card"><div class="k">Vault NAV (mUSD)</div><div class="v">4.7863</div></div>
     <div class="card"><div class="k">Peak NAV</div><div class="v">4.956</div></div>
-    <div class="card"><div class="k">Drawdown from peak</div><div class="v">0.00%</div></div>
-    <div class="card"><div class="k">Trades executed</div><div class="v">1</div></div>
-    <div class="card"><div class="k">Decisions logged</div><div class="v">1</div></div>
+    <div class="card"><div class="k">Drawdown from peak</div><div class="v">3.42%</div></div>
+    <div class="card"><div class="k">Trades executed</div><div class="v">6</div></div>
+    <div class="card"><div class="k">Decisions logged</div><div class="v">11</div></div>
     <div class="card"><div class="k">Vault status</div><div class="v">Active</div></div>
   </div>
 
@@ -49,11 +49,11 @@
   <svg viewBox="0 0 960 260" role="img" aria-label="Vault NAV chart">
   <line x1="64" y1="16" x2="64" y2="232" class="axis"/>
   <line x1="64" y1="232" x2="944" y2="232" class="axis"/>
-  <text x="56" y="20" text-anchor="end" class="tick">5.54</text>
-  <text x="56" y="236" text-anchor="end" class="tick">4.38</text>
+  <text x="56" y="20" text-anchor="end" class="tick">4.97</text>
+  <text x="56" y="236" text-anchor="end" class="tick">4.77</text>
   <text x="64" y="252" class="tick">2026-12-01 02:57:31 UTC</text>
-  <text x="944" y="252" text-anchor="end" class="tick">2026-12-01 02:57:31 UTC</text>
-  <path d="M504.0,124.0" class="navline"/><circle cx="504.0" cy="124.0" r="3.5"><title>2026-12-01 02:57:31 UTC — NAV 4.956 mUSD</title></circle>
+  <text x="944" y="252" text-anchor="end" class="tick">2026-12-02 11:33:15 UTC</text>
+  <path d="M64.0,30.9 L152.0,214.9 L240.0,32.0 L328.0,32.0 L416.0,32.0 L504.0,32.0 L592.0,32.0 L680.0,32.0 L768.0,216.0 L856.0,33.2 L944.0,217.1" class="navline"/><circle cx="64.0" cy="30.9" r="3.5"><title>2026-12-01 02:57:31 UTC — NAV 4.956 mUSD</title></circle><circle cx="152.0" cy="214.9" r="3.5"><title>2026-12-02 10:49:45 UTC — NAV 4.7883 mUSD</title></circle><circle cx="240.0" cy="32.0" r="3.5"><title>2026-12-02 10:55:48 UTC — NAV 4.955 mUSD</title></circle><circle cx="328.0" cy="32.0" r="3.5"><title>2026-12-02 11:00:48 UTC — NAV 4.955 mUSD</title></circle><circle cx="416.0" cy="32.0" r="3.5"><title>2026-12-02 11:05:48 UTC — NAV 4.955 mUSD</title></circle><circle cx="504.0" cy="32.0" r="3.5"><title>2026-12-02 11:10:48 UTC — NAV 4.955 mUSD</title></circle><circle cx="592.0" cy="32.0" r="3.5"><title>2026-12-02 11:15:48 UTC — NAV 4.955 mUSD</title></circle><circle cx="680.0" cy="32.0" r="3.5"><title>2026-12-02 11:20:48 UTC — NAV 4.955 mUSD</title></circle><circle cx="768.0" cy="216.0" r="3.5"><title>2026-12-02 11:23:06 UTC — NAV 4.7873 mUSD</title></circle><circle cx="856.0" cy="33.2" r="3.5"><title>2026-12-02 11:28:15 UTC — NAV 4.9539 mUSD</title></circle><circle cx="944.0" cy="217.1" r="3.5"><title>2026-12-02 11:33:15 UTC — NAV 4.7863 mUSD</title></circle>
 </svg>
   <p class="muted">NAV is the AgentVault balance (WHSK + mUSD) valued at the pool spot price,
   snapshotted at each decision before that decision executes. mUSD is a team-issued test
@@ -63,6 +63,116 @@
   <table>
     <thead><tr><th>#</th><th>Time</th><th>Action</th><th>Amount in</th><th>Pool price</th><th>Market price</th><th>Deviation</th><th>Reason</th><th>Transaction</th></tr></thead>
     <tbody>
+<tr>
+  <td>11</td>
+  <td>2026-12-02 11:33:15 UTC</td>
+  <td><span class="badge BUY">BUY</span></td>
+  <td>0.2393 mUSD</td>
+  <td>0.076775</td>
+  <td>0.0809</td>
+  <td>-5.10%</td>
+  <td>pool -5.10% below market</td>
+  <td><a href="https://hsk.blockscout.com/tx/0x94fd48eb4bb25a8f4df4519559b64d3406f8ef79f4ab65b3f28c04d7732bf4ac" target="_blank" rel="noopener">0x94fd48…2bf4ac ↗</a></td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>2026-12-02 11:28:15 UTC</td>
+  <td><span class="badge SELL">SELL</span></td>
+  <td>2.9978 WHSK</td>
+  <td>0.082627</td>
+  <td>0.0809</td>
+  <td>+2.13%</td>
+  <td>pool 2.13% above market</td>
+  <td><a href="https://hsk.blockscout.com/tx/0x2a26652545a504d19fd7a927b0629188263613c2408a001b6d1e087f2718e382" target="_blank" rel="noopener">0x2a2665…18e382 ↗</a></td>
+</tr>
+<tr>
+  <td>9</td>
+  <td>2026-12-02 11:23:06 UTC</td>
+  <td><span class="badge BUY">BUY</span></td>
+  <td>0.2394 mUSD</td>
+  <td>0.07676</td>
+  <td>0.0809</td>
+  <td>-5.12%</td>
+  <td>pool -5.12% below market</td>
+  <td><a href="https://hsk.blockscout.com/tx/0x49fa3e236e8122a0128c094f5c1b6d78c29d362ee4aff93f9970f37cea508d25" target="_blank" rel="noopener">0x49fa3e…508d25 ↗</a></td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>2026-12-02 11:20:48 UTC</td>
+  <td><span class="badge SELL">SELL</span></td>
+  <td>2.9989 WHSK</td>
+  <td>0.082614</td>
+  <td>0.0809</td>
+  <td>+2.12%</td>
+  <td>pool 2.12% above market</td>
+  <td><a href="https://hsk.blockscout.com/tx/0x671364e86acb369774302d82fe3b859f7efa84a3f50bbaf3acd3e64a681594df" target="_blank" rel="noopener">0x671364…1594df ↗</a></td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>2026-12-02 11:15:48 UTC</td>
+  <td><span class="badge HOLD">HOLD</span></td>
+  <td>—</td>
+  <td>0.082614</td>
+  <td>0.08109</td>
+  <td>+1.88%</td>
+  <td>deviation inside band</td>
+  <td><a href="https://hsk.blockscout.com/tx/0x941d120cf1cc598141ef9c70eced4d7fc450511c9766d40345c2f042e482aba1" target="_blank" rel="noopener">0x941d12…82aba1 ↗</a></td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>2026-12-02 11:10:48 UTC</td>
+  <td><span class="badge HOLD">HOLD</span></td>
+  <td>—</td>
+  <td>0.082614</td>
+  <td>0.08109</td>
+  <td>+1.88%</td>
+  <td>deviation inside band</td>
+  <td><a href="https://hsk.blockscout.com/tx/0x2844285cb053a2a1461d98acea6c7ee73c986af2b98bd0ae8d9a19dcc226a6e2" target="_blank" rel="noopener">0x284428…26a6e2 ↗</a></td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>2026-12-02 11:05:48 UTC</td>
+  <td><span class="badge HOLD">HOLD</span></td>
+  <td>—</td>
+  <td>0.082614</td>
+  <td>0.08109</td>
+  <td>+1.88%</td>
+  <td>deviation inside band</td>
+  <td><a href="https://hsk.blockscout.com/tx/0xead7072b4e769c086d5d512be729949e376df076808353877a6b9124b0eebade" target="_blank" rel="noopener">0xead707…eebade ↗</a></td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>2026-12-02 11:00:48 UTC</td>
+  <td><span class="badge HOLD">HOLD</span></td>
+  <td>—</td>
+  <td>0.082614</td>
+  <td>0.08114</td>
+  <td>+1.82%</td>
+  <td>deviation inside band</td>
+  <td><a href="https://hsk.blockscout.com/tx/0x778896187bdb79fe67a8863448bc04a5f7c08b6040e5dfdf8ec38b6b45f030fa" target="_blank" rel="noopener">0x778896…f030fa ↗</a></td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>2026-12-02 10:55:48 UTC</td>
+  <td><span class="badge HOLD">HOLD</span></td>
+  <td>—</td>
+  <td>0.082614</td>
+  <td>0.08114</td>
+  <td>+1.82%</td>
+  <td>deviation inside band</td>
+  <td><a href="https://hsk.blockscout.com/tx/0x398dc0b9bf72b9911f7ce5a62500bed84d8cd38a6e5f967226b7e446723b93bf" target="_blank" rel="noopener">0x398dc0…3b93bf ↗</a></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>2026-12-02 10:49:45 UTC</td>
+  <td><span class="badge BUY">BUY</span></td>
+  <td>0.2394 mUSD</td>
+  <td>0.076745</td>
+  <td>0.08114</td>
+  <td>-5.42%</td>
+  <td>pool -5.42% below market</td>
+  <td><a href="https://hsk.blockscout.com/tx/0x13c26349577d0ed0a0522322f12e8207e57acd9bc91d1875945f038993f16348" target="_blank" rel="noopener">0x13c263…f16348 ↗</a></td>
+</tr>
 <tr>
   <td>1</td>
   <td>2026-12-01 02:57:31 UTC</td>
@@ -93,11 +203,11 @@
   </table>
 
   <footer>
-    Data source: <code>logs/decisions-177.jsonl</code> (1 record)
+    Data source: <code>logs/decisions-177.jsonl</code> (11 records)
     and <code>deployments/177.json</code>, read verbatim by <code>scripts/build-dashboard.mjs</code>.
     Regenerate with <code>node scripts/build-dashboard.mjs</code>.<br>
     Code &amp; README: <a href="https://github.com/ZhangHaozhi001/hsk-pilot">https://github.com/ZhangHaozhi001/hsk-pilot</a> · Explorer: <a href="https://hsk.blockscout.com">https://hsk.blockscout.com</a><br>
-    Generated 2026-12-02 10:38:17 UTC.
+    Generated 2026-12-02 11:35:57 UTC.
   </footer>
 </main>
 </body>
