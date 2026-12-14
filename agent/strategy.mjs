@@ -29,8 +29,11 @@ export const DEFAULTS = {
  */
 export function decide(input, cfg = DEFAULTS) {
   const { poolPrice, marketPrice, navMusd, musdBal, whskBal, now, lastTradeAt } = input;
-  if (!(poolPrice > 0) || !(marketPrice > 0)) {
-    return { action: 'HOLD', amountIn: 0, deviation: 0, reason: 'missing price' };
+  if (![poolPrice, marketPrice, navMusd, musdBal, whskBal, now, lastTradeAt].every(Number.isFinite)
+      || !(poolPrice > 0) || !(marketPrice > 0) || navMusd < 0 || musdBal < 0 || whskBal < 0) {
+    // NaN NAV/balance previously slipped past `amountIn <= 0` and
+    // produced a BUY/SELL with amountIn=NaN.
+    return { action: 'HOLD', amountIn: 0, deviation: 0, reason: 'missing/invalid input' };
   }
   const deviation = poolPrice / marketPrice - 1;
   if (now - lastTradeAt < cfg.cooldownMs) {
@@ -56,7 +59,7 @@ export function decide(input, cfg = DEFAULTS) {
  *  idle, the keeper (separate wallet/funds) trades against the drift to
  *  pull the pool price back toward the market, like an outside arbitrageur. */
 export function keeperDecide({ poolPrice, marketPrice }, band = 0.05) {
-  if (!(poolPrice > 0) || !(marketPrice > 0)) return { action: 'HOLD', deviation: 0 };
+  if (!Number.isFinite(poolPrice) || !Number.isFinite(marketPrice) || !(poolPrice > 0) || !(marketPrice > 0) || !Number.isFinite(band)) return { action: 'HOLD', deviation: 0 };
   const deviation = poolPrice / marketPrice - 1;
   if (deviation > band) return { action: 'SELL', deviation }; // sell WHSK into pool to push price down
   if (deviation < -band) return { action: 'BUY', deviation }; // buy WHSK from pool to push price up

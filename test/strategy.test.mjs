@@ -57,3 +57,11 @@ test('defaults match the design doc', () => {
   assert.equal(DEFAULTS.threshold, 0.02);
   assert.equal(DEFAULTS.sizeFraction, 0.05);
 });
+
+test('NaN NAV/balance -> HOLD, never NaN amount trade', () => {
+  for (const bad of [{navMusd:NaN},{musdBal:NaN},{whskBal:Infinity},{now:NaN},{navMusd:-5}]) {
+    const d = decide({ ...base, poolPrice: 0.04, ...bad });
+    assert.equal(d.action, 'HOLD'); assert.equal(d.amountIn, 0);
+  }
+  assert.equal(keeperDecide({ poolPrice: NaN, marketPrice: 0.08 }).action, 'HOLD');
+});
